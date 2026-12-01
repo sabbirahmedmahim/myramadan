@@ -1,0 +1,363 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Account | myRamadan</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+    <script src="supabase-config.js" defer></script>
+    <script src="auth.js" defer></script>
+    <script src="custom-cursor.js" defer></script>
+    <script src="chatbot.js" defer></script>
+
+    <link rel="icon" type="image/png" href="logo.png">
+</head>
+<body class="auth-page">
+
+    <nav class="site-header">
+       <a href="index.html" class="brand" aria-label="myRamadan Home">
+    <img src="logo.png" alt="myRamadan" class="brand-logo">
+</a>
+
+        <a href="index.html" class="nav-login">← Back to Home</a>
+    </nav>
+
+    <main class="auth-layout">
+
+        <div class="auth-card card">
+
+            <img src="logo.png" alt="myRamadan" class="auth-logo-image">
+
+            <span class="section-kicker">
+                YOUR PERSONAL SPACE
+            </span>
+
+            <h1 id="auth-heading">Welcome Back</h1>
+
+            <p class="muted auth-intro" id="auth-description">
+                Login to continue your Ramadan journey.
+            </p>
+
+            <!-- TABS -->
+            <div class="auth-tabs">
+                <button type="button"
+                        class="auth-tab active"
+                        id="show-login">
+                    Login
+                </button>
+
+                <button type="button"
+                        class="auth-tab"
+                        id="show-signup">
+                    Sign Up
+                </button>
+            </div>
+
+            <!-- LOGIN -->
+            <form id="login-form" class="auth-form">
+
+                <label for="login-email">Email Address</label>
+                <input type="email"
+                       id="login-email"
+                       placeholder="you@example.com"
+                       autocomplete="email"
+                       required>
+
+                <label for="login-password">Password</label>
+                <input type="password"
+                       id="login-password"
+                       placeholder="Your password"
+                       autocomplete="current-password"
+                       required>
+
+                <button type="submit" class="primary-btn full-btn">
+                    Login to Account →
+                </button>
+
+                <button type="button"
+                        class="text-btn"
+                        id="forgot-password">
+                    Forgot Password?
+                </button>
+
+            </form>
+
+            <!-- SIGN UP -->
+            <form id="signup-form" class="auth-form" hidden>
+
+                <label for="signup-name">Full Name</label>
+                <input type="text"
+                       id="signup-name"
+                       placeholder="Your full name"
+                       maxlength="80"
+                       autocomplete="name"
+                       required>
+
+                <label for="signup-email">Email Address</label>
+                <input type="email"
+                       id="signup-email"
+                       placeholder="you@example.com"
+                       autocomplete="email"
+                       required>
+
+                <label for="signup-password">Password</label>
+                <input type="password"
+                       id="signup-password"
+                       placeholder="At least 8 characters"
+                       minlength="8"
+                       autocomplete="new-password"
+                       required>
+
+                <label for="signup-confirm-password">Confirm Password</label>
+                <input type="password"
+                       id="signup-confirm-password"
+                       placeholder="Enter password again"
+                       minlength="8"
+                       autocomplete="new-password"
+                       required>
+
+                <button type="submit" class="primary-btn full-btn">
+                    Create My Account →
+                </button>
+
+            </form>
+
+            <!-- PASSWORD RECOVERY -->
+            <form id="recovery-form" class="auth-form" hidden>
+
+                <p class="muted">
+                    Enter your new password.
+                </p>
+
+                <label for="new-password">New Password</label>
+                <input type="password"
+                       id="new-password"
+                       minlength="8"
+                       required>
+
+                <label for="confirm-new-password">Confirm Password</label>
+                <input type="password"
+                       id="confirm-new-password"
+                       minlength="8"
+                       required>
+
+                <button type="submit" class="primary-btn full-btn">
+                    Update Password
+                </button>
+
+            </form>
+
+            <p id="auth-message"
+               class="inline-message"
+               role="status"
+               aria-live="polite"></p>
+
+            <p id="supabase-setup-warning"
+               class="setup-warning"
+               hidden>
+                Please configure Supabase URL and Publishable Key
+                inside supabase-config.js.
+            </p>
+
+        </div>
+
+    </main>
+
+    <div id="custom-cursor-ring" class="custom-cursor cursor-ring"></div>
+    <div id="custom-cursor-dot" class="custom-cursor cursor-dot"></div>
+
+<!-- FLOATING RAMADAN CHATBOT -->
+
+<div class="chatbot-widget" id="ramadan-chatbot">
+
+    <!-- FLOATING BUTTON -->
+
+    <button class="chatbot-toggle"
+            id="chatbot-toggle"
+            type="button"
+            aria-label="Ask about Ramadan"
+            aria-expanded="false"
+            aria-controls="chatbot-panel">
+
+        <span class="chatbot-pulse"></span>
+
+        <svg viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="1.8"
+             stroke-linecap="round"
+             stroke-linejoin="round"
+             aria-hidden="true">
+
+            <path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8
+                     8.5 8.5 0 0 1-7.6 4.7
+                     8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7
+                     a8.4 8.4 0 0 1-.9-3.8
+                     8.5 8.5 0 0 1 4.7-7.6
+                     8.4 8.4 0 0 1 3.8-.9h.5
+                     a8.5 8.5 0 0 1 8 8v.5Z"/>
+
+            <path d="M8 10h8M8 14h5"/>
+
+        </svg>
+
+    </button>
+
+
+    <!-- CHAT PANEL -->
+
+    <section class="chatbot-panel"
+             id="chatbot-panel"
+             aria-label="Ask About Ramadan"
+             hidden>
+
+        <div class="chatbot-header">
+
+            <div class="chatbot-heading">
+
+                <div class="chatbot-avatar">
+                    <svg viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.8"
+                         stroke-linecap="round"
+                         stroke-linejoin="round">
+
+                        <path d="M12 3v3M12 18v3M3 12h3M18 12h3"/>
+                        <circle cx="12" cy="12" r="6"/>
+
+                    </svg>
+                </div>
+
+                <div>
+                    <strong>Ask About Ramadan</strong>
+                    <small>
+                        <span class="online-dot"></span>
+                        Assistant coming soon
+                    </small>
+                </div>
+
+            </div>
+
+            <button type="button"
+                    class="chatbot-close"
+                    id="chatbot-close"
+                    aria-label="Close chatbot">
+                ✕
+            </button>
+
+        </div>
+
+
+        <!-- MESSAGES -->
+
+        <div class="chatbot-messages" id="chatbot-messages">
+
+            <div class="chat-message bot-message">
+
+                <div class="message-avatar">☾</div>
+
+                <div class="message-content">
+                    Assalamu Alaikum!
+
+                    <br><br>
+
+                    Welcome to myRamadan. Have a question about
+                    Ramadan, worship, duas or Islamic reminders?
+
+                    <br><br>
+
+                    Our Ramadan AI assistant will be available soon.
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- QUICK SUGGESTIONS -->
+
+        <div class="chatbot-suggestions">
+
+            <button type="button"
+                    data-chat-prompt="Tell me about Ramadan fasting">
+                Fasting
+            </button>
+
+            <button type="button"
+                    data-chat-prompt="Tell me about daily prayers">
+                Prayer
+            </button>
+
+            <button type="button"
+                    data-chat-prompt="Show me some Ramadan duas">
+                Dua
+            </button>
+
+        </div>
+
+
+        <!-- INPUT -->
+
+        <form class="chatbot-input-area" id="chatbot-form">
+
+            <input type="text"
+                   id="chatbot-input"
+                   placeholder="Ask about Ramadan..."
+                   autocomplete="off"
+                   maxlength="500"
+                   aria-label="Your Ramadan question"
+                   required>
+
+            <button type="submit"
+                    aria-label="Send message">
+
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="2"
+                     stroke-linecap="round"
+                     stroke-linejoin="round">
+
+                    <path d="m22 2-7 20-4-9-9-4Z"/>
+                    <path d="M22 2 11 13"/>
+
+                </svg>
+
+            </button>
+
+        </form>
+
+        <p class="chatbot-disclaimer">
+            AI assistant connection is coming soon.
+        </p>
+
+    </section>
+
+</div>
+<script>
+(() => {
+    const clock = document.getElementById("live-clock");
+    if (!clock) return;
+
+    function updateClock() {
+        clock.textContent = new Intl.DateTimeFormat("en-BD", {
+            timeZone: "Asia/Dhaka",
+            hour: "2-digit",
+            minute: "2-digit",
+            second: "2-digit",
+            hour12: true
+        }).format(new Date());
+    }
+
+    updateClock();
+    setInterval(updateClock, 1000);
+})();
+</script>
+
+</body>
+</html>

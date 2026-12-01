@@ -1,0 +1,437 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#081418">
+    <title>myRamadan | Your Ramadan Companion</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="main.js" defer></script>
+    <script src="timing.js" defer></script>
+    <script src="hadith.js" defer></script>
+    <script src="custom-cursor.js" defer></script>
+    <script>
+document.querySelectorAll(".current-year").forEach(el => {
+    el.textContent = new Date().getFullYear();
+});
+</script>
+<script src="chatbot.js" defer></script>
+
+    <link rel="icon" type="image/png" href="logo.png">
+</head>
+<body>
+
+    <!-- TOP NAVIGATION -->
+    <div class="site-clock-wrap">
+
+    <div class="site-clock">
+
+        <svg viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="1.7"
+             stroke-linecap="round"
+             stroke-linejoin="round">
+
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 7v5l3 2"/>
+
+        </svg>
+
+        <time id="live-clock">--:--:--</time>
+
+    </div>
+
+</div>
+    <nav class="site-header">
+        <a href="index.html" class="brand" aria-label="myRamadan Home">
+    <img src="logo.png" alt="myRamadan" class="brand-logo">
+</a>
+
+        <div class="header-actions">
+            <a href="auth.html?mode=login" class="nav-login">
+                Login
+            </a>
+
+            <a href="auth.html?mode=signup" class="nav-signup">
+                Get Started
+            </a>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <header class="landing-hero">
+
+        <img src="header-banner.png"
+             alt="Ramadan Kareem"
+             class="header-img">
+
+        <div class="hero-content">
+            <span class="section-kicker">
+                YOUR PERSONAL RAMADAN COMPANION
+            </span>
+
+            <h1>
+                Make Every Day of Ramadan
+                <span class="highlight">Count.</span>
+            </h1>
+
+            <p class="muted">
+                Organize your Ramadan, track your daily worship,
+                explore duas and stay connected with your prayers.
+            </p>
+
+            <div class="hero-actions">
+                <a href="auth.html?mode=signup" class="primary-btn">
+                    Start Your Journey →
+                </a>
+
+                <a href="#ramadan-info" class="secondary-btn">
+                    Explore Features
+                </a>
+            </div>
+        </div>
+
+        <div class="date-info">
+            <div id="today-date"></div>
+            <div id="hijri-date"></div>
+            <div id="countdown"></div>
+        </div>
+
+    </header>
+
+    <main>
+
+        <!-- FEATURE INTRO -->
+        <section class="card landing-feature" id="ramadan-info">
+
+            <span class="section-kicker">A BETTER RAMADAN EXPERIENCE</span>
+
+            <h2>Your Ramadan, Organized.</h2>
+
+            <p class="muted">
+                Keep track of your daily worship, remember your duas,
+                and build consistent habits throughout Ramadan.
+            </p>
+
+            <div class="feature-grid">
+
+                <div class="feature-item">
+                    <span class="feature-icon">01</span>
+                    <h3>30-Day Tracker</h3>
+                    <p>Monitor your daily worship and Ramadan progress.</p>
+                </div>
+
+                <div class="feature-item">
+                    <span class="feature-icon">02</span>
+                    <h3>Dua & Hadith</h3>
+                    <p>Keep meaningful Islamic reminders close to you.</p>
+                </div>
+
+                <div class="feature-item">
+                    <span class="feature-icon">03</span>
+                    <h3>Prayer Times</h3>
+                    <p>Stay updated with daily prayer timings.</p>
+                </div>
+
+            </div>
+
+            <a href="auth.html?mode=signup" class="primary-btn">
+                Create Your Account
+            </a>
+
+        </section>
+
+        <!-- SUHOOR AND IFTAR -->
+        <section class="card" id="suhoor-section">
+            <h2>Suhoor & Iftar</h2>
+            <div id="iftar-suhoor">Loading...</div>
+        </section>
+
+        <!-- PRAYER TIMES -->
+        <section class="card" id="prayer-section">
+            <h2>Prayer Times</h2>
+            <div id="prayer-times">Loading...</div>
+            <small id="location-note"></small>
+        </section>
+
+        <!-- NIYAT -->
+        <section class="card">
+            <h2>Niyat of Roza</h2>
+
+            <p>
+                <span lang="ar" dir="rtl">
+                    نَوَيْتُ أَنْ أَصُومَ غَدًا مِنْ شَهْرِ رَمَضَانَ
+                </span>
+                <br><br>
+                "O Allah, I intend to fast the entire blessed month
+                of Ramadan, believing in You and relying on Your Mercy."
+            </p>
+        </section>
+
+        <!-- IFTAR DUA -->
+        <section class="card">
+            <h2>Iftar Dua</h2>
+
+            <p>
+                <span lang="ar" dir="rtl">
+                    اَللّٰهُمَّ اِنِّى لَكَ صُمْتُ وَبِكَ اٰمَنْتُ
+                    وَعَلَيْكَ تَوَكَّلْتُ وَعَلٰى رِزْقِكَ اَفْطَرْتُ
+                </span>
+                <br><br>
+                "O Allah! I fasted for You and I believe in You
+                and I break my fast with Your sustenance."
+            </p>
+        </section>
+
+        <!-- AYAH -->
+        <section class="card">
+            <h2>Ayah of the Day</h2>
+            <div id="hadith-container">Loading...</div>
+        </section>
+
+    </main>
+
+    <button id="notify-btn" class="notify-btn" type="button">
+        Enable Prayer Notifications
+    </button>
+
+   <footer class="site-footer">
+
+    <img src="logo.png" alt="myRamadan" class="footer-logo">
+
+    <p class="footer-credit">
+        Developed with care by
+        <strong>SABBIR AHMED MAHIM</strong>
+    </p>
+
+    <div class="footer-socials">
+
+        <a href="https://github.com/sabbirahmedmahim"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="GitHub">
+
+            <!-- GitHub SVG -->
+            <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 .8a11.2 11.2 0 0 0-3.54 21.83c.56.1.76-.24.76-.54v-2.1c-3.1.67-3.76-1.32-3.76-1.32-.51-1.3-1.24-1.65-1.24-1.65-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15.99 1.7 2.59 1.21 3.22.93.1-.72.39-1.21.7-1.49-2.47-.28-5.07-1.24-5.07-5.52 0-1.22.44-2.21 1.15-2.99-.12-.28-.5-1.42.11-2.95 0 0 .94-.3 3.08 1.14a10.7 10.7 0 0 1 5.6 0c2.14-1.44 3.08-1.14 3.08-1.14.61 1.53.23 2.67.11 2.95.72.78 1.15 1.77 1.15 2.99 0 4.29-2.61 5.24-5.09 5.51.4.35.75 1.03.75 2.08v3.09c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .8Z"/>
+            </svg>
+
+        </a>
+
+        <a href="https://www.linkedin.com/in/sabbir-ahmed-mahim/"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="LinkedIn">
+
+            <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M20.45 2H3.55C2.69 2 2 2.68 2 3.52v16.96c0 .84.69 1.52 1.55 1.52h16.9c.86 0 1.55-.68 1.55-1.52V3.52c0-.84-.69-1.52-1.55-1.52ZM7.93 18.45H4.96V9.1h2.97v9.35ZM6.45 7.83a1.72 1.72 0 1 1 0-3.44 1.72 1.72 0 0 1 0 3.44Zm12 10.62h-2.97V13.9c0-1.09-.02-2.49-1.52-2.49-1.52 0-1.76 1.19-1.76 2.41v4.63H9.23V9.1h2.85v1.28h.04c.4-.74 1.37-1.52 2.82-1.52 3.01 0 3.57 1.98 3.57 4.56v5.03Z"/>
+            </svg>
+
+        </a>
+
+    </div>
+
+    <p class="footer-copyright">
+        © <span class="current-year"></span> All rights reserved.
+    </p>
+
+</footer>
+
+    <div id="custom-cursor-ring" class="custom-cursor cursor-ring"></div>
+    <div id="custom-cursor-dot" class="custom-cursor cursor-dot"></div>
+
+<!-- FLOATING RAMADAN CHATBOT -->
+
+<div class="chatbot-widget" id="ramadan-chatbot">
+
+    <!-- FLOATING BUTTON -->
+
+    <button class="chatbot-toggle"
+            id="chatbot-toggle"
+            type="button"
+            aria-label="Ask about Ramadan"
+            aria-expanded="false"
+            aria-controls="chatbot-panel">
+
+        <span class="chatbot-pulse"></span>
+
+        <svg viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="1.8"
+             stroke-linecap="round"
+             stroke-linejoin="round"
+             aria-hidden="true">
+
+            <path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8
+                     8.5 8.5 0 0 1-7.6 4.7
+                     8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7
+                     a8.4 8.4 0 0 1-.9-3.8
+                     8.5 8.5 0 0 1 4.7-7.6
+                     8.4 8.4 0 0 1 3.8-.9h.5
+                     a8.5 8.5 0 0 1 8 8v.5Z"/>
+
+            <path d="M8 10h8M8 14h5"/>
+
+        </svg>
+
+    </button>
+
+
+    <!-- CHAT PANEL -->
+
+    <section class="chatbot-panel"
+             id="chatbot-panel"
+             aria-label="Ask About Ramadan"
+             hidden>
+
+        <div class="chatbot-header">
+
+            <div class="chatbot-heading">
+
+                <div class="chatbot-avatar">
+                    <svg viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.8"
+                         stroke-linecap="round"
+                         stroke-linejoin="round">
+
+                        <path d="M12 3v3M12 18v3M3 12h3M18 12h3"/>
+                        <circle cx="12" cy="12" r="6"/>
+
+                    </svg>
+                </div>
+
+                <div>
+                    <strong>Ask About Ramadan</strong>
+                    <small>
+                        <span class="online-dot"></span>
+                        Assistant coming soon
+                    </small>
+                </div>
+
+            </div>
+
+            <button type="button"
+                    class="chatbot-close"
+                    id="chatbot-close"
+                    aria-label="Close chatbot">
+                ✕
+            </button>
+
+        </div>
+
+
+        <!-- MESSAGES -->
+
+        <div class="chatbot-messages" id="chatbot-messages">
+
+            <div class="chat-message bot-message">
+
+                <div class="message-avatar">☾</div>
+
+                <div class="message-content">
+                    Assalamu Alaikum!
+
+                    <br><br>
+
+                    Welcome to myRamadan. Have a question about
+                    Ramadan, worship, duas or Islamic reminders?
+
+                    <br><br>
+
+                    Our Ramadan AI assistant will be available soon.
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- QUICK SUGGESTIONS -->
+
+        <div class="chatbot-suggestions">
+
+            <button type="button"
+                    data-chat-prompt="Tell me about Ramadan fasting">
+                Fasting
+            </button>
+
+            <button type="button"
+                    data-chat-prompt="Tell me about daily prayers">
+                Prayer
+            </button>
+
+            <button type="button"
+                    data-chat-prompt="Show me some Ramadan duas">
+                Dua
+            </button>
+
+        </div>
+
+
+        <!-- INPUT -->
+
+        <form class="chatbot-input-area" id="chatbot-form">
+
+            <input type="text"
+                   id="chatbot-input"
+                   placeholder="Ask about Ramadan..."
+                   autocomplete="off"
+                   maxlength="500"
+                   aria-label="Your Ramadan question"
+                   required>
+
+            <button type="submit"
+                    aria-label="Send message">
+
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="2"
+                     stroke-linecap="round"
+                     stroke-linejoin="round">
+
+                    <path d="m22 2-7 20-4-9-9-4Z"/>
+                    <path d="M22 2 11 13"/>
+
+                </svg>
+
+            </button>
+
+        </form>
+
+        <p class="chatbot-disclaimer">
+            AI assistant connection is coming soon.
+        </p>
+
+    </section>
+
+</div>
+<script>
+(() => {
+    const clock = document.getElementById("live-clock");
+    if (!clock) return;
+
+    function updateClock() {
+        clock.textContent = new Intl.DateTimeFormat("en-BD", {
+            timeZone: "Asia/Dhaka",
+            hour: "2-digit",
+            minute: "2-digit",
+            second: "2-digit",
+            hour12: true
+        }).format(new Date());
+    }
+
+    updateClock();
+    setInterval(updateClock, 1000);
+})();
+</script>
+
+</body>
+</html>
